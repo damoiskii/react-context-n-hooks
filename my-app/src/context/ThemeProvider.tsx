@@ -9,18 +9,23 @@ type ThemeContextType = {
   toggleTheme: () => void;
 };
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+export const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState<Theme>("light");
 
+  // useEffect(() => {
+  //   Appearance.setColorScheme(theme);
+  // }, [theme]);
+
   useEffect(() => {
+    console.log("Setting NativeWind theme:", theme);
+  
     Appearance.setColorScheme(theme);
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((currentTheme) =>
-      currentTheme === "light" ? "dark" : "light"
+    setTheme((currentTheme) => currentTheme === "light" ? "dark" : "light"
     );
   };
 
