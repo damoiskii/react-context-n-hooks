@@ -5,12 +5,12 @@ const ThemeToggleButton = () => {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <View className="mt-4 flex items-center justify-center">
+    <View className='mt-4 flex-1 items-center justify-center bg-white dark:bg-slate-900'>
       <TouchableOpacity
-        className="rounded-lg bg-primary p-4"
+        className='rounded-lg bg-blue-600 p-4 dark:bg-blue-500'
         onPress={toggleTheme}
       >
-        <Text className="text-center font-bold text-white">
+        <Text className='text-center font-bold text-white'>
           {theme === "light" ? "Switch to Dark" : "Switch to Light"}
         </Text>
       </TouchableOpacity>

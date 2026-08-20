@@ -7,18 +7,20 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Index() {
   return (
-    <SafeAreaView style={{ flex: 1 }} className='bg-background'>
-      <ThemeProvider>
+    <ThemeProvider>
+      <SafeAreaView style={{ flex: 1 }} className='bg-white dark:bg-slate-900'>
         <Navbar />
-        <Text className='text-2xl font-bold text-center my-4 text-brand'>
+
+        <Text className='my-4 text-center text-2xl font-bold text-slate-900 dark:text-white'>
           Welcome to the Book App
         </Text>
-        <View className='flex-1 w-full p-4'>
+
+        <View className='w-full flex-1 p-4'>
           <BookList />
         </View>
 
         <ThemeToggleButton />
-      </ThemeProvider>
-    </SafeAreaView>
+      </SafeAreaView>
+    </ThemeProvider>
   );
 }

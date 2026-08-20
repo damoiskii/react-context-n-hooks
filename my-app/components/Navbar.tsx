@@ -16,7 +16,7 @@ const Navbar = () => {
                 <Text>Home</Text>
                 <Text>About</Text>
                 <Text>Contact</Text>
-                <Text>Current Theme: {context?.theme}</Text>
+                {/* <Text>Current Theme: {context?.theme}</Text> */}
             </View>
         )}
     </ThemeContext.Consumer>
