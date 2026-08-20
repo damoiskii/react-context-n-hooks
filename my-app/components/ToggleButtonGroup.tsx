@@ -1,11 +1,11 @@
 import { useTheme } from "@/src/context/ThemeProvider";
 import { Text, TouchableOpacity, View } from "react-native";
 
-const ThemeToggleButton = () => {
+const ToggleButtonGroup = () => {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <View className='mt-4 flex-1 items-center justify-center bg-white dark:bg-slate-900'>
+    <View className='mt-4 flex-1 items-center justify-center bg-white'>
       <TouchableOpacity
         className='rounded-lg bg-blue-600 p-4 dark:bg-blue-500'
         onPress={toggleTheme}
@@ -18,4 +18,4 @@ const ThemeToggleButton = () => {
   );
 };
 
-export default ThemeToggleButton;
+export default ToggleButtonGroup;

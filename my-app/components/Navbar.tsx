@@ -1,25 +1,26 @@
-import React from "react";
-import { Text, View } from "react-native";
+import { AuthContext } from "@/src/context/AuthContext";
 import { ThemeContext } from "@/src/context/ThemeProvider";
+import React from "react";
+import { Text, TouchableOpacity, View } from "react-native";
 
 const Navbar = () => {
   return (
-    // <View className="navbar">
-    //   <Text>Home</Text>
-    //   <Text>About</Text>
-    //   <Text>Contact</Text>
-    // </View>
-
-    <ThemeContext.Consumer>
-        {(context) => (
-            <View className="navbar">
-                <Text>Home</Text>
-                <Text>About</Text>
-                <Text>Contact</Text>
-                {/* <Text>Current Theme: {context?.theme}</Text> */}
+    <AuthContext.Consumer>
+      {(authContext) => (
+        <ThemeContext.Consumer>
+          {(themeContext) => (
+            <View className='navbar'>
+              <Text>Home</Text>
+              <Text>About</Text>
+              <Text>Contact</Text>
+              <TouchableOpacity onPress={authContext?.toggleAuth}>
+                <Text>{authContext?.isAuthenticated ? "Logout" : "Login"}</Text>
+              </TouchableOpacity>
             </View>
-        )}
-    </ThemeContext.Consumer>
+          )}
+        </ThemeContext.Consumer>
+      )}
+    </AuthContext.Consumer>
   );
 };
 
