@@ -1,8 +1,9 @@
-import { useTheme } from "@/src/context/ThemeProvider";
+import { ThemeContext } from "@/src/context/ThemeProvider";
+import { useContext } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 
 const ToggleButtonGroup = () => {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
     <View className='mt-4 flex-1 items-center justify-center bg-white'>

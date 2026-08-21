@@ -9,7 +9,7 @@ type ThemeContextType = {
   toggleTheme: () => void;
 };
 
-export const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+export const ThemeContext = createContext<ThemeContextType>(null as any);
 
 const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setTheme] = useState<Theme>("light");
@@ -21,8 +21,7 @@ const ThemeProvider = ({ children }: { children: ReactNode }) => {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((currentTheme) => currentTheme === "light" ? "dark" : "light"
-    );
+    setTheme((currentTheme) => currentTheme === "light" ? "dark" : "light");
   };
 
   return (
